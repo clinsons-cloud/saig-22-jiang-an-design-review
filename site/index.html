@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f6ef">
+<title>江岸印象 · 老街文创图案设计助手</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="checklist" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 011 1v16H5V4a1 1 0 011-1ZM9 7h6m-6 5 2 2 4-4"/></symbol>
+ <symbol id="refresh" viewBox="0 0 24 24"><path d="M5 6v5h5M5 11a7.6 7.6 0 111 5"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+ <symbol id="edit" viewBox="0 0 24 24"><path d="m3 21 4.8-1L20 7.4a2.7 2.7 0 0 0-3.7-3.9L4.1 16.1Z M14 6l4 4"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+ <symbol id="magic" viewBox="0 0 24 24"><path d="M10 3c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9Zm9-2v6m-3-3h6m-3 12v6m-3-3h6"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></symbol>
+ <symbol id="flower" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#b83825" stroke="none"/><g fill="none" stroke="#fff1cf" stroke-width="2.1">
+ <path d="M24 21C24 21 14 14 18 9Q24 4 30 9C34 14 24 21 24 21ZM21 24C21 24 14 14 9 18Q4 24 9 30C14 34 21 24 21 24ZM27 24C27 24 34 14 39 18Q44 24 39 30C34 34 27 24 27 24ZM24 27C24 27 14 34 18 39Q24 44 30 39C34 34 24 27 24 27Z"/><path d="m11 11 6 6m14 14 6 6M11 37l6-6m14-14 6-6"/></g><circle cx="24" cy="24" r="4" stroke="none" fill="#ffcc76"/></symbol>
+</svg>
+<header class="top">
+ <div class="shell head">
+  <a href="/" class="brand"><svg><use href="#flower"/></svg><span><b>江岸印象</b><small>JIANG AN · PRINT STUDIO</small></span></a>
+  <span class="strap">老街文创图案设计助手</span>
+  <button type="button" id="voices" disabled>找人试选 <span>投票与改版 ↗</span></button>
+  <div class="actions">
+   <button id="source" class="light" disabled><svg><use href="#checklist"/></svg>素材来源表</button>
+   <button id="bundle" class="primary" disabled><svg><use href="#download"/></svg>下载九款打样</button>
+  </div>
+ </div>
+</header>
+<div id="pending" class="shell warning" hidden><p></p><button class="outline" id="removeTop">移除待核素材</button></div>
+<main class="shell layout">
+ <aside>
+  <section class="form-section">
+   <div class="row"><h2><i>01</i> 选择主题</h2><button class="text" id="reset"><svg><use href="#refresh"/></svg>重置样例</button></div>
+   <form id="generator">
+    <label class="sr" for="theme">公开的老街主题</label>
+    <div class="field"><input id="theme" value="黎黄陂路" placeholder="输入一个街区主题" maxlength="16" required minlength="2" autocomplete="off"><button type="submit" id="build">生成九款<svg><use href="#arrow"/></svg></button></div>
+    <div class="chips" id="themes"></div>
+    <button id="model" class="outline wide" type="button"><svg><use href="#magic"/></svg><span>用赛事 AI 提炼主题</span></button>
+    <p id="modelNote" class="fine">本地绘制无需联网。选择 AI 时只发送公开主题和抽象元素</p>
+   </form>
+  </section>
+  <section class="form-section palette">
+   <div class="row"><h2><i>02</i> 图案方案</h2><button class="text" id="change"><svg><use href="#refresh"/></svg>换配色</button></div>
+   <div class="swatches"><div id="colors"></div><span id="colorName"></span></div>
+   <div id="concept" class="concept"></div>
+   <div id="mode" class="fine" role="status">正在生成九款试样</div>
+   <p class="fine" id="custom" hidden></p>
+  </section>
+  <section class="form-section sizes">
+   <div class="row"><h2><i>03</i> 打样规格</h2><span class="fine">单位 mm</span></div>
+   <div id="sizeList"></div>
+   <p class="fine">点击任一规格，三组图案同步改版。帆布袋只标可印区</p>
+  </section>
+  <details class="note"><summary>打样前要核对什么？</summary>
+   <p>所有图形和字形都由工具绘制，图面标有“AI 生成”。采用街区抽象意象，不复原历史建筑立面</p>
+   <p>PDF 含成品框和出血框。SVG 可编辑路径。两种文件均为 RGB 矢量，送厂前请确认材料、色样、裁切、出血及安全距离</p>
+  </details>
+ </aside>
+ <section class="gallery" aria-label="打样作品">
+  <div class="toolbar">
+   <div><p class="overline">江岸街区系列　/　03 × 03</p><h1 id="title">黎黄陂路</h1></div>
+   <div class="switch" id="viewMode" aria-label="预览方式">
+    <button data-view="mock" aria-pressed="true">样机</button>
+    <button data-view="art" aria-pressed="false">平面稿</button>
+    <button data-view="guides" aria-pressed="false">裁切检查</button>
+   </div>
+  </div>
+  <div class="gallery-info">
+   <p id="hint">点击作品看大图、改规格、导出单件</p>
+   <button id="showPlan" class="text">查看生成记录 <svg><use href="#arrow"/></svg></button>
+  </div>
+  <div id="galleryGrid" class="gallery-grid"></div>
+  <div class="gallery-bottom"><span>AI 生成 · 街区意象</span><span>本地准备 · 未核实赛事接单与报备</span></div>
+ </section>
+</main>
+<dialog id="proof" class="proof">
+ <div class="dialog-header"><div><span class="overline" id="proofId"></span><h2 id="proofTitle">作品预览</h2></div><button class="close" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+ <div class="proof-body">
+  <section class="workspace">
+   <div class="switch" id="detailMode" aria-label="单件预览">
+    <button data-view="mock">样机</button><button data-view="art">平面稿</button><button data-view="guides">裁切检查</button><button data-view="actual">原尺寸</button>
+   </div>
+   <div id="canvas"></div>
+   <div id="legend"></div>
+   <div id="calibrate" hidden><label for="scale">用直尺校准下方 50 mm</label><input id="scale" type="range" min="70" max="180" value="100"><span id="ruler">50 mm</span></div>
+   <div id="alternates"></div>
+  </section>
+  <section class="spec">
+   <div class="row"><h3>成品规格</h3><span class="fine">单位 mm</span></div>
+   <form id="resizer">
+    <div class="numbers">
+     <label>宽度<input id="width" type="number" step="0.1" min="1" required></label>
+     <label>高度<input id="height" type="number" step="0.1" min="1" required></label>
+     <label>单边出血<input id="bleed" type="number" min="1" max="10" step="0.1" required></label>
+     <label>安全距离<input id="safe" type="number" min="2" step="0.1" required></label>
+    </div>
+    <p id="physical" class="physical"></p>
+    <div class="row"><button type="button" id="defaultSize" class="text">填入默认值</button><button id="apply" class="primary" disabled>应用到三款</button></div>
+    <p id="resizeIssue" class="bad" role="alert"></p>
+   </form>
+   <p id="process" class="fine"></p>
+   <div class="spec-source"><b id="itemSource"></b><p id="itemInfo" class="fine"></p><button class="text" id="origins">查看这一款的来源 <svg><use href="#arrow"/></svg></button></div>
+   <div class="pair"><button class="primary" id="pdf"><svg><use href="#download"/></svg>印刷 PDF</button><button class="outline" id="svg"><svg><use href="#download"/></svg>可编辑 SVG</button></div>
+   <p class="fine">PDF 和 SVG 包含出血。辅助线、样机和阴影不会写入印稿</p>
+  </section>
+ </div>
+</dialog>
+<dialog id="sources" class="sources">
+ <div class="dialog-header"><div><span class="overline">SOURCE RECORDS　/　09</span><h2>素材来源与生成记录</h2></div><button class="close" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+ <div class="source-body">
+  <p id="sourcePlan"></p><p id="sourceDetails" class="fine"></p>
+  <div id="originList"></div>
+  <details id="attach"><summary>登记待核素材，检查送印限制</summary>
+   <p class="fine">只登记公开名称，不上传文件。附加素材没有使用依据时，会停止预览和印稿导出。移除后恢复内置图案</p>
+   <div class="row"><input id="extra" maxlength="30" value="来源待核的街景照片" aria-label="待核附加素材名称"><button id="register" class="outline">登记并暂停导出</button></div>
+   <p class="bad" id="sourceIssue" role="alert"></p>
+  </details>
+ </div>
+ <div class="source-footer"><span>AI 生成 · 抽象意象 · 量产前须复核</span><button id="csv" class="primary"><svg><use href="#download"/></svg>下载来源表 CSV</button></div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<noscript>请允许本地 JavaScript 运行后刷新</noscript>
+</body>
+</html>

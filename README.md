@@ -2,6 +2,8 @@
 
 老街文创图案设计助手。自绘图案可以套入明信片、帆布袋和冰箱贴模板，导出带出血的印刷稿和素材来源表。
 
+此仓库用于公开评审。图案生成、SVG 和 PDF 导出可以用内置流程演示。在线模型需要赛事授权配置。
+
 ## 启动
 
 需要 Python 3.9 或更新版本。PDF 导出使用 ReportLab 4.x，可在自己的 Python 环境中安装。
@@ -19,4 +21,4 @@
 
 ## 比赛版本
 
-本机验收版本的应用源码入口。 [对应 Git 提交](https://github.com/clinsons-cloud/saig-22-jiang-an-design/commit/992c51e6c4d512b1ddcc87b98706ac11a5bc6971)
+本机验收版本的应用源码入口。 [对应 Git 提交](https://github.com/clinsons-cloud/saig-22-jiang-an-design-review/commit/992c51e6c4d512b1ddcc87b98706ac11a5bc6971)
